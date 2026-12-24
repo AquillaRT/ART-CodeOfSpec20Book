@@ -1,0 +1,46 @@
+"
+I represent a film in the Mini IMDB example application.
+-----
+	私は Mini IMDB サンプルアプリケーションにおける映画を表します。
+-----
+I am a simple domain model holding a film's name, release year, and director, independent from any Spec presenter or UI logic.
+-----
+	Spec プレゼンターや UI ロジックから独立したシンプルなドメインモデルであり、映画の名前、公開年、監督を保持します。
+-----
+
+Internal Representation and Key Implementation Points.
+
+    Instance Variables
+	director:		<String>
+	name:			<String>
+	year:			<Integer>
+
+"
+Class {
+	#name : 'ImdbFilm',
+	#superclass : 'Object',
+	#instVars : [
+		'name',
+		'year',
+		'director'
+	],
+	#classInstVars : [
+		'films'
+	],
+	#category : 'ART-CodeOfSpec20Book-Chap03-Imdb',
+	#package : 'ART-CodeOfSpec20Book',
+	#tag : 'Chap03-Imdb'
+}
+
+{ #category : 'adding' }
+ImdbFilm class >> addFilm: aFilm [
+
+	films add: aFilm
+]
+
+{ #category : 'accessing' }
+ImdbFilm class >> films [
+
+	^ films ifNil: [ films := OrderedCollection new ]
+
+]
