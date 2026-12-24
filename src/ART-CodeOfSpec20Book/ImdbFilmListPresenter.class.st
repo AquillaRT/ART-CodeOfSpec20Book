@@ -26,3 +26,9 @@ ImdbFilmListPresenter >> initializePresenters [
 		            addColumn: (SpStringTableColumn title: 'Year' evaluated: #year);
 		            yourself
 ]
+
+{ #category : 'initialization' }
+ImdbFilmListPresenter >> updatePresenter [
+
+	filmList items: ImdbFilm films
+]
