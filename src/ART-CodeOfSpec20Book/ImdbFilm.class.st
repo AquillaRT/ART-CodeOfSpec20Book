@@ -32,6 +32,24 @@ Class {
 	#tag : 'Chap03-Imdb'
 }
 
+{ #category : 'testing - support' }
+ImdbFilm class >> ET [
+	"protocol: 'testing - support'"
+
+	^ self new
+		  name: 'E.T.';
+		  director: 'Steven Spielberg';
+		  year: '1982';
+		  yourself
+]
+
+{ #category : 'testing - support' }
+ImdbFilm class >> addET [
+	"protocol: 'testing - support'"
+
+	films add: self ET
+]
+
 { #category : 'adding' }
 ImdbFilm class >> addFilm: aFilm [
 
@@ -43,6 +61,13 @@ ImdbFilm class >> films [
 
 	^ films ifNil: [ films := OrderedCollection new ]
 
+]
+
+{ #category : 'resetting' }
+ImdbFilm class >> reset [
+	"protocol: 'resetting'"
+
+	films := OrderedCollection new
 ]
 
 { #category : 'accessing' }
