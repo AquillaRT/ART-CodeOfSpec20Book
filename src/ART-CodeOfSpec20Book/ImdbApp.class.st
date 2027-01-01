@@ -15,3 +15,11 @@ Class {
 	#package : 'ART-CodeOfSpec20Book',
 	#tag : 'Chap03-Imdb'
 }
+
+{ #category : 'initialization' }
+ImdbApp >> initialize [
+	"protocol: 'initialization'"
+
+	super initialize.
+	self useBackend: #Morphic with: ImdbConfiguration new
+]
