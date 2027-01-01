@@ -44,8 +44,7 @@ ImdbFilmListPresenter >> clickFilmAtIndex: anIndex [
 ImdbFilmListPresenter >> connectPresenters [
 	"protocol: 'initialization'"
 
-	filmList whenSelectionChangedDo: [ :selectedItemMode | 
-					detail setModel: selectedItemMode selectedItem ]
+	filmList transmitTo: detail
 ]
 
 { #category : 'layout' }
@@ -101,6 +100,15 @@ ImdbFilmListPresenter >> initializeWindow: aWindowPresenter [
 		title: 'Mini IMDB';
 		initialExtent: 600 @ 400;
 		toolbar: toolbar
+]
+
+{ #category : 'layout' }
+ImdbFilmListPresenter >> listOnlyLayout [
+	"protocol: 'layouts'"
+
+	^ SpBoxLayout newTopToBottom
+		  add: filmList;
+		  yourself
 ]
 
 { #category : 'initialization' }
